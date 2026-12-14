@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b09">
+  <meta name="description" content="Portofolio Hanz — web experiments, tools, and creative projects.">
+  <title>hanz.exe — portfolio</title>
+  <style>
+    :root {
+      --bg: #080b09;
+      --panel: #0d120e;
+      --panel-2: #101811;
+      --line: #233126;
+      --green: #8cff9b;
+      --green-dim: #56b967;
+      --text: #e3eee4;
+      --muted: #829287;
+      --amber: #e9c46a;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background:
+        radial-gradient(ellipse at 15% 0%, rgba(71,145,81,.12), transparent 35%),
+        var(--bg);
+      color: var(--text); font-family: var(--mono); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1040px, calc(100% - 32px)); margin: 34px auto 60px; }
+    .window {
+      overflow: hidden; border: 1px solid var(--line); border-radius: 14px;
+      background: rgba(9,14,10,.94); box-shadow: 0 24px 80px #0008;
+    }
+    .topbar {
+      display: flex; align-items: center; gap: 8px; padding: 13px 17px;
+      background: #111812; border-bottom: 1px solid var(--line);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; background: #536354; }
+    .dot:nth-child(1) { background: #e47769; }
+    .dot:nth-child(2) { background: #e4bd63; }
+    .dot:nth-child(3) { background: #75bd79; }
+    .window-name { margin: 0 auto; color: var(--muted); font-size: 12px; }
+    .content { padding: clamp(20px, 5vw, 52px); }
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 18px; margin-bottom: 72px; flex-wrap: wrap;
+    }
+    .brand { color: var(--green); font-weight: 800; letter-spacing: -1px; }
+    .nav-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .nav-links a { color: var(--muted); font-size: 12px; }
+    .nav-links a:hover, .text-link:hover { color: var(--green); }
+    .prompt { color: var(--green-dim); font-size: 13px; }
+    .hero h1 {
+      margin: 10px 0 12px; font-size: clamp(38px, 8vw, 76px);
+      line-height: 1.08; letter-spacing: -4px;
+    }
+    .hero h1 span { color: var(--green); }
+    .hero-copy { max-width: 650px; color: #a7b6a9; font-size: 14px; }
+    .cursor {
+      display: inline-block; width: 9px; height: 1em; margin-left: 5px;
+      vertical-align: -2px; background: var(--green); animation: blink 1s steps(2) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 27px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px; padding: 11px 15px;
+      border: 1px solid var(--green-dim); border-radius: 6px; color: var(--green);
+      font-size: 12px; transition: .2s;
+    }
+    .btn.primary { color: #071009; background: var(--green); font-weight: 800; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #68d87922; }
+    .status {
+      display: inline-flex; align-items: center; gap: 9px; margin-top: 30px;
+      color: var(--muted); font-size: 11px;
+    }
+    .status i { width: 7px; height: 7px; background: var(--green); border-radius: 50%; box-shadow: 0 0 10px var(--green); }
+    section { margin-top: 82px; scroll-margin-top: 25px; }
+    .section-head { display: flex; align-items: center; gap: 13px; margin-bottom: 23px; }
+    .section-head h2 { margin: 0; font-size: 16px; color: var(--green); }
+    .section-head span { color: #536256; font-size: 11px; }
+    .section-head::after { content: ""; height: 1px; flex: 1; background: var(--line); }
+    .about-grid { display: grid; grid-template-columns: 1.3fr .7fr; gap: 18px; }
+    .panel {
+      border: 1px solid var(--line); border-radius: 8px; padding: 20px;
+      background: linear-gradient(145deg, #111a12, #0c110d);
+    }
+    .panel p { margin: 0; color: #a8b7aa; font-size: 13px; }
+    .info-line { display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; border-bottom: 1px dashed #253328; font-size: 11px; }
+    .info-line:last-child { border: 0; }
+    .info-line span:first-child { color: var(--muted); }
+    .info-line span:last-child { color: var(--green); text-align: right; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; }
+    .tag {
+      padding: 7px 10px; border: 1px solid #2a3b2d; border-radius: 5px;
+      color: #b6c9b9; background: #101811; font-size: 11px;
+    }
+    .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .project { position: relative; min-height: 190px; display: flex; flex-direction: column; }
+    .project-top { display: flex; justify-content: space-between; color: var(--green-dim); font-size: 11px; }
+    .project h3 { margin: 17px 0 7px; font-size: 17px; }
+    .project p { color: var(--muted); font-size: 12px; margin: 0 0 18px; }
+    .project a { margin-top: auto; color: var(--green); font-size: 11px; }
+    .project a:hover { text-decoration: underline; }
+    .contact-box { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .contact-box p { max-width: 570px; }
+    footer { padding: 25px 0 4px; color: #657368; font-size: 10px; text-align: center; }
+    .promptline { margin-top: 20px; color: var(--muted); font-size: 11px; }
+    .promptline b { color: var(--green); font-weight: 400; }
+    @media (max-width: 650px) {
+      .shell { width: min(100% - 18px, 1040px); margin: 9px auto 25px; }
+      .content { padding: 22px 17px; }
+      .nav { margin-bottom: 54px; }
+      .nav-links { gap: 13px; }
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .hero h1 { letter-spacing: -2px; }
+      section { margin-top: 62px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="window">
+      <div class="topbar">
+        <i class="dot"></i><i class="dot"></i><i class="dot"></i>
+        <p class="window-name">hanz@portfolio: ~</p>
+      </div>
+      <div class="content">
+        <nav class="nav">
+          <a class="brand" href="#home">hanz.exe<span style="color:#e9c46a">_</span></a>
+          <div class="nav-links">
+            <a href="#about">./about</a>
+            <a href="#skills">./skills</a>
+            <a href="#projects">./projects</a>
+            <a href="#contact">./contact</a>
+          </div>
+        </nav>
+
+        <header class="hero" id="home">
+          <div class="prompt">guest@hanz:~$ whoami</div>
+          <h1>Hi, I'm <span>Hanz.</span><br>Creative learner<span class="cursor"></span></h1>
+          <p class="hero-copy">
+            Saya tertarik dengan dunia web, coding, dan desain digital.
+            Suka bereksperimen, membangun tools sederhana, dan mengubah ide
+            menjadi sesuatu yang bisa digunakan.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="#projects">[ lihat_projects ]</a>
+            <a class="btn" href="#contact">[ hubungi_saya ]</a>
+          </div>
+          <div class="status"><i></i> AVAILABLE FOR NEW IDEAS</div>
+          <div class="promptline">$ echo <b>"Belajar. Mencoba. Mengembangkan."</b></div>
+        </header>
+
+        <section id="about">
+          <div class="section-head"><h2>01. about_me</h2><span>// sedikit tentang saya</span></div>
+          <div class="about-grid">
+            <div class="panel">
+              <p>
+                Saya adalah seorang pelajar dan kreator digital yang senang
+                mengeksplorasi teknologi. Saat ini saya banyak belajar membuat
+                website menggunakan HTML, CSS, dan JavaScript. Saya percaya
+                setiap project adalah kesempatan untuk berkembang.
+              </p>
+            </div>
+            <div class="panel">
+              <div class="info-line"><span>username</span><span>hanz</span></div>
+              <div class="info-line"><span>role</span><span>student / creator</span></div>
+              <div class="info-line"><span>focus</span><span>web & design</span></div>
+              <div class="info-line"><span>status</span><span>learning...</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="skills">
+          <div class="section-head"><h2>02. skills</h2><span>// tools yang sedang dipelajari</span></div>
+          <div class="skills">
+            <span class="tag">HTML</span><span class="tag">CSS</span>
+            <span class="tag">JavaScript</span><span class="tag">Python</span>
+            <span class="tag">UI Design</span><span class="tag">SVG</span>
+            <span class="tag">Responsive Web</span><span class="tag">Video Editing</span>
+          </div>
+        </section>
+
+        <section id="projects">
+          <div class="section-head"><h2>03. projects</h2><span>// beberapa eksperimen</span></div>
+          <div class="projects">
+            <article class="panel project">
+              <div class="project-top"><span>PROJECT_001</span><span>[ WEB ]</span></div>
+              <h3>RaihanAF Tools</h3>
+              <p>Kumpulan tools berbasis web untuk membantu pekerjaan digital, mulai dari utilitas SVG hingga berbagai downloader.</p>
+              <a href="https://raihanaf-tools.vercel.app/" target="_blank" rel="noopener noreferrer">open_project ↗</a>
+            </article>
+            <article class="panel project">
+              <div class="project-top"><span>PROJECT_002</span><span>[ EXPERIMENT ]</span></div>
+              <h3>SVG Lab</h3>
+              <p>Eksperimen untuk mengoptimalkan, merapikan, dan melihat animasi SVG langsung dari browser.</p>
+              <a href="#contact">learn_more ↗</a>
+            </article>
+          </div>
+        </section>
+
+        <section id="contact">
+          <div class="section-head"><h2>04. contact</h2><span>// let's connect</span></div>
+          <div class="panel contact-box">
+            <div>
+              <h3 style="margin:0 0 8px;color:var(--green)">Punya ide menarik?</h3>
+              <p>Terbuka untuk ngobrol, berbagi ide, atau kolaborasi project kreatif.</p>
+            </div>
+            <!-- Ganti alamat email di bawah dengan email kamu -->
+            <a class="btn primary" href="mailto:emailkamu@example.com">send_message ↗</a>
+          </div>
+        </section>
+
+        <footer>
+          <div>root@hanz:~$ exit</div>
+          <div style="margin-top:7px">© <span id="year"></span> Hanz. Built with curiosity &lt;3</div>
+        </footer>
+      </div>
+    </div>
+  </main>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
